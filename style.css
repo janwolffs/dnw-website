@@ -167,3 +167,9 @@ a:hover { text-decoration-thickness: 2px; }
   .deals td:empty { display: none; }
   .deals td[data-label]::before { content: attr(data-label); }
 }
+
+/* Portrait and header actions on the Jan Wolff page */
+.portrait { display: block; width: min(280px, 100%); height: auto; margin-top: 28px; border-bottom: 2px solid var(--ink); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 32px; }
+.page-head .actions .button { margin-top: 0; }
+.actions a:not(.button) { color: #fff; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
