@@ -150,3 +150,20 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 600px) { .nav { gap: 0 13px; flex-wrap: wrap; } .nav a { font-size: .94rem; } }
 @media (max-width: 389px) { .nav { gap: 0 10px; } .nav a { font-size: .86rem; } }
 @media (max-width: 345px) { .hero, .page-head { padding-top: 176px; } }
+
+/* Table of integrations */
+.deals { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 1rem; line-height: 1.4; }
+.deals th, .deals td { text-align: left; vertical-align: baseline; padding: 14px 20px 14px 0; border-bottom: 1px solid var(--line); }
+.deals td, .deals thead th { color: var(--muted); font-weight: 400; }
+.deals th[scope="row"] { font-weight: 600; }
+.deals th:nth-child(4), .deals td:nth-child(4) { text-align: right; white-space: nowrap; padding-right: 32px; }
+.deals th:last-child, .deals td:last-child { padding-right: 0; white-space: nowrap; }
+.note { color: var(--muted); font-size: .94rem; margin-top: 18px; }
+@media (max-width: 700px) {
+  .deals thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .deals, .deals tbody, .deals tr { display: block; }
+  .deals tr { padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .deals tbody th, .deals tbody td { display: block; padding: 0; border: 0; text-align: left !important; white-space: normal !important; }
+  .deals td:empty { display: none; }
+  .deals td[data-label]::before { content: attr(data-label); }
+}
