@@ -144,3 +144,9 @@ a:hover { text-decoration-thickness: 2px; }
   .row { padding: 22px 0; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Five menu items on narrow screens */
+.page-head .button { margin-top: 32px; }
+@media (max-width: 600px) { .nav { gap: 0 13px; flex-wrap: wrap; } .nav a { font-size: .94rem; } }
+@media (max-width: 389px) { .nav { gap: 0 10px; } .nav a { font-size: .86rem; } }
+@media (max-width: 345px) { .hero, .page-head { padding-top: 176px; } }
