@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("familjen-grotesk.woff2") format("woff2");
+}
+
 :root {
   color-scheme: light;
   --blue: #1244d6;
@@ -15,7 +22,7 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
-  font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Familjen Grotesk", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 17px;
   line-height: 1.6;
   color: var(--ink);
@@ -24,7 +31,7 @@ body {
 }
 
 h1, h2, h3, .logo {
-  font-family: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Familjen Grotesk", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   font-weight: 600;
   text-wrap: balance;
   margin: 0;
@@ -63,7 +70,7 @@ a:hover { text-decoration-thickness: 2px; }
 .nav a[aria-current="page"] { font-weight: 600; }
 
 /* Blue field: the growth rings are cropped by its edge */
-.field { background: var(--blue) url("rings.svg") no-repeat; color: #fff; }
+.field { background: var(--blue) url("rings-years.svg") no-repeat; color: #fff; }
 .field p { color: var(--on-blue); font-size: clamp(1.1rem, 1.5vw, 1.3rem); line-height: 1.5; max-width: 34em; }
 .field .eyebrow { display: block; color: #fff; font-size: 1.05rem; margin-bottom: 20px; }
 
@@ -149,7 +156,6 @@ a:hover { text-decoration-thickness: 2px; }
 .page-head .button { margin-top: 32px; }
 @media (max-width: 600px) { .nav { gap: 0 13px; flex-wrap: wrap; } .nav a { font-size: .94rem; } }
 @media (max-width: 389px) { .nav { gap: 0 10px; } .nav a { font-size: .86rem; } }
-@media (max-width: 345px) { .hero, .page-head { padding-top: 176px; } }
 
 /* Table of integrations */
 .deals { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); font-size: 1rem; line-height: 1.4; }
@@ -173,3 +179,64 @@ a:hover { text-decoration-thickness: 2px; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 32px; }
 .page-head .actions .button { margin-top: 0; }
 .actions a:not(.button) { color: #fff; font-weight: 600; min-height: 44px; display: inline-flex; align-items: center; }
+
+/* ---------- Type, year rings and varied layouts ---------- */
+body { font-size: 18px; line-height: 1.55; }
+h1 { font-size: clamp(2.4rem, 6.6vw, 5.75rem); line-height: .98; letter-spacing: -.03em; }
+h2 { letter-spacing: -.02em; }
+.nav a, .logo span { font-size: 1.06rem; }
+.line { display: block; white-space: nowrap; }
+
+.hero { position: relative; background-size: min(900px, 60vw) auto; background-position: right max(-250px, -13vw) center; }
+.hero h1 { max-width: none; }
+.field .ring-note { margin: 30px 0 0; font-size: 1rem; }
+
+/* Inner pages: only the outer rings, as a quiet edge */
+.page-head { padding-bottom: 72px; background-size: 1500px auto; background-position: left 64vw top -1010px; }
+
+/* Portrait in front of the rings */
+.with-portrait { padding-bottom: 0; background-size: 720px auto; background-position: right max(-60px, -3vw) top 20px; }
+.with-portrait .wrap { position: relative; min-height: 400px; padding-bottom: 72px; }
+.hero-portrait { position: absolute; right: var(--gutter); bottom: 0; width: clamp(300px, 34vw, 430px); height: auto; }
+
+/* Career: one line per job, years first */
+.timeline { border-top: 0; border-left: 2px solid var(--ink); }
+.timeline .row { position: relative; grid-template-columns: 1fr; gap: 2px; padding: 0 0 22px 28px; border: 0; }
+.timeline .row:last-child { padding-bottom: 0; }
+.timeline .row::before { content: ""; position: absolute; left: -7px; top: 8px; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+.timeline .row > div { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 24px; }
+.timeline h3 { font-size: 1.2rem; }
+
+.languages { display: flex; flex-wrap: wrap; gap: 6px 36px; margin: 0; padding-top: 8px; color: var(--muted); }
+.languages b { color: var(--ink); font-weight: 600; }
+
+/* Funds: compact overview */
+.group { font-size: 1.05rem; color: var(--muted); font-weight: 500; letter-spacing: 0; margin-bottom: 14px; }
+.funds { list-style: none; margin: 0 0 44px; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; border-top: 2px solid var(--ink); }
+.funds li { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.funds a { display: block; width: fit-content; font-size: 1.35rem; font-weight: 600; line-height: 1.25; letter-spacing: -.012em; }
+.funds span { display: block; margin-top: 4px; color: var(--muted); }
+.funds b { font-weight: inherit; }
+
+@media (max-width: 700px) {
+  h1 { font-size: min(10.4vw, 3.4rem); }
+  .page-head h1 { font-size: min(10.4vw, 2.7rem); }
+  .hero { padding: 132px 0 84vw; background-size: 112vw auto; background-position: left 18vw bottom -36vw; }
+  .page-head { padding: 132px 0 64px; background-size: 900px auto; background-position: left 58vw top -640px; }
+  .with-portrait { padding-bottom: 0; background-size: 108vw auto; background-position: left 14vw bottom -24vw; }
+  .with-portrait .wrap { padding-bottom: 0; }
+  .hero-portrait { position: static; display: block; width: min(330px, 84vw); margin: 20px 0 0 auto; }
+  .funds { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .with-portrait { background-size: 480px auto; background-position: right -90px top 90px; }
+  .with-portrait .lead, .with-portrait .intro, .with-portrait p { max-width: 44vw; }
+  .with-portrait .actions { flex-direction: column; align-items: flex-start; }
+  .hero-portrait { width: 320px; }
+}
+@media (max-width: 700px) {
+  h1 { font-size: min(9.6vw, 3.4rem); }
+  .nav { width: 100%; flex-wrap: nowrap; gap: 0; justify-content: space-between; }
+  .nav a { font-size: clamp(.84rem, 4.1vw, 1.06rem); white-space: nowrap; }
+}
