@@ -19,7 +19,7 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -74,12 +74,12 @@
 </script>
 </head>
 <body>
+  <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="logo" href="./">DNW<span>Holding ApS</span></a>
-      <nav class="nav">
+      <nav class="nav" aria-label="Main">
         <a href="./" aria-current="page">Home</a>
-        <a href="about.html">About</a>
         <a href="investments.html">Investments</a>
         <a href="jan-wolff.html">Jan Wolff</a>
         <a href="contact.html">Contact</a>
@@ -87,14 +87,30 @@
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="field hero">
       <div class="wrap">
         <span class="eyebrow">Danish holding company, founded 2011</span>
         <h1><span class="line">Long-term capital,</span> <span class="line">hands-on ownership</span></h1>
-        <p>We invest directly in companies, from startup to <span class="nb">scale-up</span>, and through seed, venture and <span class="nb">later-stage</span> funds. Behind the capital is Jan Wolff, with 18 years of operating experience in IT consultancy.</p>
+        <p>We invest directly in companies, from startup to <span class="nb">scale-up</span>, and through seed, venture and <span class="nb">later-stage</span> funds.</p>
         <a class="button" href="contact.html">Get in touch</a>
         <p class="ring-note">One ring for every year since 2011</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap behind">
+        <div class="portrait-panel"><img src="jan-wolff-cut.png" width="400" height="400" alt="Portrait of Jan Wolff"></div>
+        <div>
+          <h2>Behind the capital is Jan Wolff</h2>
+          <p class="lead">Jan owns DNW Holding and has 18 years of operating experience in IT consultancy, from account manager to Group COO.</p>
+          <div class="rows">
+            <div class="row"><h3>17 acquired companies</h3><p>Led their integration across 12 countries, all onto one shared IT platform.</p></div>
+            <div class="row"><h3>Ten years as top seller</h3><p>Number one in the group every year from 2010 to 2019.</p></div>
+            <div class="row"><h3>Two private equity sales</h3><p>Part of the sales of ProData Consult to Polaris in 2018 and Axcel in 2021.</p></div>
+          </div>
+          <a class="more" href="jan-wolff.html">About Jan Wolff</a>
+        </div>
       </div>
     </section>
 
@@ -104,15 +120,32 @@
         <div class="pair">
           <div>
             <h3>For founders</h3>
-            <p>You get capital from someone who has done the job. Jan Wolff went from account manager to Group COO, was the group’s top seller ten years in a row and led the integration of 17 acquired companies. Use that experience when you sell, hire, expand or acquire.</p>
-            <a href="investments.html#what-we-look-for">What we look for</a><br>
-            <a href="jan-wolff.html">About Jan Wolff</a>
+            <p>You get capital from someone who has done the job. Use that experience when you sell, hire, expand or acquire.</p>
+            <a href="investments.html#what-we-look-for">What we look for</a>
           </div>
           <div>
             <h3>For funds and co-investors</h3>
-            <p>We commit for the long term. DNW Holding has committed more than DKK&nbsp;30&nbsp;million to seed, venture and <span class="nb">later-stage</span> funds. Today we are invested in funds from Seed Capital, byFounders, Ugly Duckling Ventures, Scale Capital, Axcel and Polaris. <span class="nb">Co-investors</span> are welcome to get in touch.</p>
-            <a href="investments.html">See our investments</a>
+            <p>We invest our own capital, with no outside investors and no fixed exit date. <span class="nb">Co-investors</span> are welcome to get in touch.</p>
+            <a href="contact.html">Get in touch</a>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Funds we invest in</h2>
+        <div>
+          <p class="lead">DNW Holding has committed more than DKK&nbsp;30&nbsp;million to seed, venture and <span class="nb">later-stage</span> funds.</p>
+          <ul class="names">
+            <li>Seed Capital</li>
+            <li>byFounders</li>
+            <li>Ugly Duckling Ventures</li>
+            <li>Scale Capital</li>
+            <li>Axcel</li>
+            <li>Polaris</li>
+          </ul>
+          <a class="more" href="investments.html">See our investments</a>
         </div>
       </div>
     </section>

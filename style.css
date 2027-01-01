@@ -242,3 +242,49 @@ h2 { letter-spacing: -.02em; }
   .nav { width: 100%; flex-wrap: nowrap; gap: 0; justify-content: space-between; }
   .nav a { font-size: clamp(.84rem, 4.1vw, 1.06rem); white-space: nowrap; }
 }
+
+/* ---------- Version 6 ---------- */
+.skip { position: absolute; left: 16px; top: -80px; z-index: 20; padding: 12px 20px; background: #fff; color: var(--blue); font-weight: 600; }
+.skip:focus { top: 12px; }
+
+.lead { font-size: 1.2rem; line-height: 1.45; max-width: 32em; margin: 0 0 28px; }
+.more { display: inline-flex; align-items: center; min-height: 44px; margin-top: 20px; font-weight: 600; }
+
+/* Front page: portrait on its own blue panel with the rings */
+.section .behind { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: stretch; }
+.behind h2 { margin-bottom: 14px; }
+.portrait-panel { background: var(--blue) url("rings-years.svg") no-repeat 50% 18% / 150% auto; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; min-height: 340px; }
+.portrait-panel img { display: block; width: 100%; max-width: 440px; height: auto; }
+
+.names { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+.names li { padding: 15px 0; border-bottom: 1px solid var(--line); font-size: 1.35rem; font-weight: 600; letter-spacing: -.012em; line-height: 1.25; }
+
+/* Links that open a new tab carry a small mark */
+a[target="_blank"]::after {
+  content: "" / " (opens in a new tab)"; display: inline-block; width: .55em; height: .55em; margin-left: .32em; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1h7v7M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M2 1h7v7M9 1 1 9' fill='none' stroke='%23000' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* Integrations: both tables share the same columns */
+.deals { table-layout: fixed; }
+.deals col:nth-child(1) { width: 9%; } .deals col:nth-child(2) { width: 29%; } .deals col:nth-child(3) { width: 26%; } .deals col:nth-child(4) { width: 17%; }
+.all summary { display: inline-flex; align-items: center; gap: 12px; min-height: 52px; margin: 20px 0 8px; color: var(--blue); font-weight: 600; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; list-style: none; }
+.all summary::-webkit-details-marker { display: none; }
+.all[open] summary { display: none; }
+.all[open] .deals { border-top: 0; }
+.all .deals thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Inner pages: rings start below the menu */
+.page-head:not(.with-portrait) { background-size: 860px auto; background-position: left max(66vw, 620px) top 92px; }
+@media (max-width: 700px) { .page-head:not(.with-portrait) { background-image: none; } }
+
+@media (max-width: 900px) {
+  .section .behind { grid-template-columns: minmax(0, 1fr); }
+  .portrait-panel { min-height: 0; background-size: 118% auto; }
+  .portrait-panel img { width: min(340px, 86%); }
+}
+@media (max-width: 600px) {
+  .names { grid-template-columns: minmax(0, 1fr); }
+  .names li { padding: 12px 0; font-size: 1.2rem; }
+}
